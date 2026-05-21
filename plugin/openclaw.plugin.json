@@ -1,0 +1,89 @@
+{
+  "id": "teacher-router",
+  "name": "Teacher Router",
+  "description": "Rule-based task-type router for Yuna. Classifies 12 teacher taskTypes and routes to openai-codex low/mid/high/codex targets.",
+  "activation": {
+    "onCapabilities": ["hook"]
+  },
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "router": {
+        "type": "object",
+        "properties": {
+          "enabled": {
+            "type": "boolean",
+            "default": true
+          },
+          "taskTypes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": { "type": "string" },
+                "description": { "type": "string" },
+                "tier": {
+                  "type": "string",
+                  "enum": ["low", "mid", "high", "codex"]
+                },
+                "keywords": {
+                  "type": "array",
+                  "items": { "type": "string" }
+                },
+                "patterns": {
+                  "type": "array",
+                  "items": { "type": "string" }
+                }
+              }
+            }
+          },
+          "targets": {
+            "type": "object",
+            "properties": {
+              "low": {
+                "type": "object",
+                "properties": {
+                  "provider": { "type": "string" },
+                  "model": { "type": "string" }
+                }
+              },
+              "mid": {
+                "type": "object",
+                "properties": {
+                  "provider": { "type": "string" },
+                  "model": { "type": "string" }
+                }
+              },
+              "high": {
+                "type": "object",
+                "properties": {
+                  "provider": { "type": "string" },
+                  "model": { "type": "string" }
+                }
+              },
+              "codex": {
+                "type": "object",
+                "properties": {
+                  "provider": { "type": "string" },
+                  "model": { "type": "string" }
+                }
+              }
+            }
+          },
+          "ruleMiss": {
+            "type": "string",
+            "enum": ["low", "mid", "high", "codex"]
+          },
+          "fallback": {
+            "type": "object",
+            "properties": {
+              "provider": { "type": "string" },
+              "model": { "type": "string" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

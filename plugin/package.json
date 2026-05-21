@@ -1,0 +1,49 @@
+{
+  "name": "teacher-multi-router",
+  "version": "1.0.0",
+  "description": "One-click OpenClaw hook plugin for routing teacher/education tasks across multiple openai-codex models.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "exports": {
+    ".": "./dist/index.js"
+  },
+  "files": [
+    "dist/",
+    "openclaw.plugin.json",
+    "README.md"
+  ],
+  "keywords": [
+    "openclaw",
+    "router",
+    "teacher",
+    "yuna",
+    "task-routing"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@sinclair/typebox": "0.34.48"
+  },
+  "openclaw": {
+    "extensions": [
+      "./dist/index.js"
+    ],
+    "build": {
+      "openclawVersion": ">=2026.3.22"
+    },
+    "compat": {
+      "pluginApi": ">=2026.3.22"
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sense33ai888/teacher-multi-router"
+  },
+  "homepage": "https://github.com/sense33ai888/teacher-multi-router#readme",
+  "publishConfig": {
+    "access": "public"
+  },
+  "acknowledgements": "based on SparkEngineAI/QuantClaw-plugin v0.0.0 (MIT)",
+  "devDependencies": {
+    "tsx": "^4.22.3"
+  }
+}
